@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.release.tag_name }}
+      - name: Verify stable semantic-version tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: test "$(printf '%s' "$RELEASE_TAG" | sed -nE 's/^v([0-9]+\.[0-9]+\.[0-9]+)$/\1/p')" != ""
+      - name: Validate source package
+        run: swift test --parallel && swift build -c release -Xswiftc -warnings-as-errors
