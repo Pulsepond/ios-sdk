@@ -87,6 +87,6 @@ final class ProtocolTests: XCTestCase {
     func testUUIDv7CarriesTimestampAndVersion() throws {
         let value = try SecureUUIDGenerator().v7(timestampMilliseconds: 1_700_000_000_000)
         XCTAssertTrue(value.range(of: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", options: .regularExpression) != nil)
-        XCTAssertEqual(String(value.prefix(12)).replacingOccurrences(of: "-", with: ""), "018bcfe56800")
+        XCTAssertEqual(value.split(separator: "-").prefix(2).joined(), "018bcfe56800")
     }
 }
