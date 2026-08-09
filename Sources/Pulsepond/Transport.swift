@@ -88,8 +88,9 @@ internal struct PulsepondRuntime: Sendable {
 internal func retryAfterMilliseconds(_ value: String?, nowMilliseconds: Int64) -> Int? {
     guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines),
           !trimmed.isEmpty else { return nil }
-    if trimmed.allSatisfy({ $0.isNumber }), let seconds = Int64(trimmed) {
-        return Int(min(seconds * 1_000, 30_000))
+    if trimmed.allSatisfy({ $0.isNumber }) {
+        guard let seconds = Int64(trimmed) else { return 30_000 }
+        return seconds >= 30 ? 30_000 : Int(seconds * 1_000)
     }
     let formatter = DateFormatter()
     formatter.calendar = Calendar(identifier: .gregorian)

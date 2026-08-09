@@ -125,14 +125,19 @@ internal final class ResilientIdentityStorage: IdentityStorage, @unchecked Senda
 
 internal final class IdentityPersistenceWriter: @unchecked Sendable {
     private let storage: IdentityStorage
+    private let beforeDrainEnqueue: (@Sendable () -> Void)?
     private let queue = DispatchQueue(label: "dev.pulsepond.identity", qos: .utility)
     private let lock = NSLock()
     private var pending: StoredIdentity?
     private var scheduled = false
     private var closed = false
 
-    init(storage: IdentityStorage) {
+    init(
+        storage: IdentityStorage,
+        beforeDrainEnqueue: (@Sendable () -> Void)? = nil
+    ) {
         self.storage = storage
+        self.beforeDrainEnqueue = beforeDrainEnqueue
     }
 
     func submit(_ value: StoredIdentity) {
@@ -144,6 +149,7 @@ internal final class IdentityPersistenceWriter: @unchecked Sendable {
             return true
         }
         if shouldSchedule {
+            beforeDrainEnqueue?()
             queue.async { [weak self] in self?.drain() }
         }
     }
@@ -151,7 +157,13 @@ internal final class IdentityPersistenceWriter: @unchecked Sendable {
     func close() async {
         lock.pulsepondWithLock { closed = true }
         await withCheckedContinuation { continuation in
-            queue.async { continuation.resume() }
+            queue.async { [self] in
+                // A submit may have published `pending` immediately before close but
+                // not yet enqueued its drain block. The close barrier must perform
+                // that drain itself before it can report durable completion.
+                drain()
+                continuation.resume()
+            }
         }
     }
 

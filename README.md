@@ -97,6 +97,11 @@ vendor ID, device model, locale, user identity, search text, feedback bodies,
 or request bodies. Normal HTTP metadata still reaches the collector and must
 not be copied into analytics events.
 
+The package includes an Apple privacy manifest declaring the random installation
+identifier and explicit product/usage events for analytics, with no tracking,
+tracking domains, or required-reason API access. Applications must still declare
+their own complete data use based on the event properties they choose to send.
+
 Diagnostics contain only a stable code, retryability, an optional HTTP status,
 and a dropped-event count. They never contain credentials or event data.
 

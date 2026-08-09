@@ -12,7 +12,10 @@ let package = Package(
         .library(name: "Pulsepond", targets: ["Pulsepond"]),
     ],
     targets: [
-        .target(name: "Pulsepond"),
+        .target(
+            name: "Pulsepond",
+            resources: [.process("PrivacyInfo.xcprivacy")]
+        ),
         .testTarget(name: "PulsepondTests", dependencies: ["Pulsepond"]),
     ]
 )

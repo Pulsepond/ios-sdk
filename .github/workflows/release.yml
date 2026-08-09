@@ -18,6 +18,11 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+      - name: Verify release commit belongs to main
+        run: |
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor HEAD origin/main
       - name: Verify stable semantic-version tag
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
