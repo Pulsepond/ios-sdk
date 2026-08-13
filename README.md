@@ -1,5 +1,13 @@
 # Pulsepond iOS SDK
 
+> [!IMPORTANT]
+> This repository is being archived and receives no further releases. Android and
+> iOS now share the reviewed delivery core in
+> [`Pulsepond/mobile-sdk`](https://github.com/Pulsepond/mobile-sdk). Apple
+> applications consume the checksummed XCFramework attached to mobile SDK releases;
+> its public API and durable delivery model intentionally differ from this
+> pre-release Swift package.
+
 `Pulsepond` is the privacy-first Swift client for sending explicit product
 events from iOS applications to a self-hosted Pulsepond Worker.
 
