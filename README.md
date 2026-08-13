@@ -1,10 +1,10 @@
 # Pulsepond iOS SDK
 
 > [!IMPORTANT]
-> This repository is archived and receives no further releases. Android and
+> This repository is being archived and receives no further releases. Android and
 > iOS now share the reviewed delivery core in
 > [`Pulsepond/mobile-sdk`](https://github.com/Pulsepond/mobile-sdk). Apple
-> applications consume the signed XCFramework attached to mobile SDK releases;
+> applications consume the checksummed XCFramework attached to mobile SDK releases;
 > its public API and durable delivery model intentionally differ from this
 > pre-release Swift package.
 
